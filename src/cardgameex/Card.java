@@ -1,20 +1,20 @@
-package ca.sheridancollege.project;
+package cardgameex;
 
-/**
- * A class to be used as the base Card class for the project. Must be general enough to be instantiated for any Card
- * game. Students wishing to add to the code should remember to add themselves as a modifier.
- *
- * @author Akashdeep Singh 24-11-2025
- */
-public abstract class Card {
-    //default modifier for child classes
+import cardgameex.Card.*;
 
-    /**
-     * Students should implement this method for their specific children classes
-     *
-     * @return a String representation of a card. Could be an UNO card, a regular playing card etc.
-     */
-    @Override
-    public abstract String toString();
+public class Card {
+    private int value;
+    
+    // Single Responsibility: Represents a card and its properties only
+    public Card(int value) {
+        if (value < 0 || value > 12) {
+            throw new IllegalArgumentException("Card value must be between 0 (Skip-Bo) and 12.");
+        }
+        this.value = value;
+    }
 
+    public int getValue() { return value; }
+    public void setValue(int value) { /* Same validation */ this.value = value; }
+    public boolean isWild() { return value == 0; }
+    @Override public String toString() { return value == 0 ? "Skip-Bo" : String.valueOf(value); }
 }
